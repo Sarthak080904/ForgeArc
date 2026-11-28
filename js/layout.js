@@ -37,6 +37,10 @@
       "</div>";
   }
 
+  // Footer link groups fold on phones and stay open on wider screens
+  var o = window.matchMedia("(max-width:640px)").matches ? "" : " open";
+  function col(title) { return '<details class="fcol"' + o + "><summary><h4>" + title + "</h4></summary><ul>"; }
+
   var footer = document.getElementById("site-footer");
   if (footer) {
     footer.innerHTML =
@@ -46,24 +50,24 @@
             '<div class="footer-brand"><img class="mark" src="assets/mark.png" alt="" loading="lazy"><img class="word" src="assets/wordmark.png" alt="ForgeArc Technologies" loading="lazy"></div>' +
             "<p>A Pune studio that maps how your business runs, then builds the software, apps and automation to run it.</p>" +
           "</div>" +
-          "<div><h4>Company</h4><ul>" +
+          col("Company") +
             '<li><a href="about.html">About</a></li>' +
             '<li><a href="industries.html">Industries</a></li>' +
             '<li><a href="portfolio.html">Portfolio</a></li>' +
             '<li><a href="pricing.html">Pricing</a></li>' +
-          "</ul></div>" +
-          "<div><h4>Services</h4><ul>" +
+          "</ul></details>" +
+          col("Services") +
             '<li><a href="services.html#custom-software">Custom software</a></li>' +
             '<li><a href="services.html#apps">Web &amp; mobile apps</a></li>' +
             '<li><a href="services.html#ai">AI integration</a></li>' +
             '<li><a href="tableflow.html">TableFlow POS</a></li>' +
             '<li><a href="mohalla-mart.html">MohallaMart</a></li>' +
-          "</ul></div>" +
-          "<div><h4>Contact</h4><ul>" +
+          "</ul></details>" +
+          col("Contact") +
             '<li><a href="mailto:contact@forgearc.co.in">contact@forgearc.co.in</a></li>' +
             '<li><a href="tel:+919860606140">+91 98606 06140</a></li>' +
             "<li>Sanaswadi, Pune 412208, Maharashtra</li>" +
-          "</ul></div>" +
+          "</ul></details>" +
         "</div>" +
         '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " ForgeArc Technologies Pvt. Ltd.</span><span>Innovate. Build. Scale.</span></div>" +
       "</div>";
