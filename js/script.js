@@ -49,6 +49,17 @@
     });
   });
 
+  // ---- Phones: fold long "what's included" lists behind a tap
+  if (window.matchMedia("(max-width:640px)").matches) {
+    document.querySelectorAll(".svc .checks, .tier .checks").forEach(function (list) {
+      var d = document.createElement("details");
+      d.className = "fold";
+      d.innerHTML = "<summary>What’s included</summary>";
+      list.parentNode.insertBefore(d, list);
+      d.appendChild(list);
+    });
+  }
+
   // ---- Reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
